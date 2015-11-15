@@ -66,7 +66,7 @@ The server will response HttpStatusCode 304 by the eTag sent by browser immediat
 [HttpGet]
 [Route("api/vary-by-param/{packageId}")]
 [OutputCache(MaxAge = 10, StaleWhileRevalidate = 5, VaryByParam = "packageId")]
-public virtual async Task<HttpResponseMessage> VaryByParam(string packageId)
+public async Task<HttpResponseMessage> VaryByParam(string packageId)
 {
 	var sw = Stopwatch.StartNew();
 	var content = await new WebClient().DownloadStringTaskAsync(new Uri($"https://www.nuget.org/packages/" + packageId));
@@ -79,7 +79,7 @@ public virtual async Task<HttpResponseMessage> VaryByParam(string packageId)
 [HttpGet]
 [Route("api/vary-by-header")]
 [OutputCache(MaxAge = 10, StaleWhileRevalidate = 5, VaryByHeader = "UserAgent")]
-public virtual async Task<HttpResponseMessage> VaryByCustom()
+public async Task<HttpResponseMessage> VaryByCustom()
 {
 	var sw = Stopwatch.StartNew();
 	var content = await new WebClient().DownloadStringTaskAsync(new Uri($"https://www.nuget.org/packages/Flatwhite"));
