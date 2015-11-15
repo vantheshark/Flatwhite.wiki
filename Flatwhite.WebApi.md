@@ -57,3 +57,35 @@ private IContainer BuildAutofacContainer(HttpConfiguration config)
 	return container;
 }
 ```
+
+###Decorate your action method with OutputCache attribute:
+
+The server will response HttpStatusCode 304 by the eTag sent by browser immediately when it sees the cache is available without creating controllers, descriptors, etc which could slow down the performance.
+
+```C#
+[HttpGet]
+[Route("api/vary-by-param/{packageId}")]
+[OutputCache(MaxAge = 10, StaleWhileRevalidate = 5, VaryByParam = "packageId")]
+public virtual async Task<HttpResponseMessage> VaryByParam(string packageId)
+{
+	var sw = Stopwatch.StartNew();
+	var content = await new WebClient().DownloadStringTaskAsync(new Uri($"https://www.nuget.org/packages/" + packageId));
+	return new HttpResponseMessage()
+	{
+		Content = new StringContent($"Elapsed {sw.ElapsedMilliseconds} Milliseconds", Encoding.UTF8,"text/html")
+	};
+}
+
+[HttpGet]
+[Route("api/vary-by-header")]
+[OutputCache(MaxAge = 10, StaleWhileRevalidate = 5, VaryByHeader = "UserAgent")]
+public virtual async Task<HttpResponseMessage> VaryByCustom()
+{
+	var sw = Stopwatch.StartNew();
+	var content = await new WebClient().DownloadStringTaskAsync(new Uri($"https://www.nuget.org/packages/Flatwhite"));
+	return new HttpResponseMessage()
+	{
+		Content = new StringContent($"Elapsed {sw.ElapsedMilliseconds} Milliseconds", Encoding.UTF8, "text/html")
+	};
+}
+```
