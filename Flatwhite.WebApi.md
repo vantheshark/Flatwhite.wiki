@@ -136,6 +136,4 @@ public virtual HttpResponseMessage ResetCache()
 
 Like the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. 
 It will create instance of WebApi controller and invoke the ActionMethod with cached arguments.
-Unfortunately, It will not work if the controller required QueryString, Headers or anything outside these action method parameters. But you can override the MethodInfo, Arguments or method **Phoenix.GetTargetInstance** (Sorry, I can't resist name it Phoenix ;) ), **Phoenix.GetMethodResult** or completely change the way the Phoenix reborn by overriding method "Phoenix.Reborn(object)" Idealy, keep Controller thin and use proper Model binding instead of dodgy access the Request object.
-
-Actually, I had an idea of making it work with such controller and will implement it in near future.
+Unfortunately, It will not work if your action method needs something like ModelState, User or RouteData, Request object with Header, Properties is supported though. But you can override the MethodInfo, Arguments or method **Phoenix.GetTargetInstance** (Sorry, I can't resist name it Phoenix ;) ), **Phoenix.GetCacheItem** or completely change the way the Phoenix reborn by overriding method "Phoenix.Reborn(state)" Ideally, keep Controller thin and use proper Model binding instead of dodgy access the Request object.
