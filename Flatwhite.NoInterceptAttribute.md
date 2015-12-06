@@ -16,5 +16,5 @@ public interface IUserService
 }
 ```
 
-Only method **GetById** will be cache.
+Only method **GetById** will be cached.
 
