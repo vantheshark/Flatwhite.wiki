@@ -1,4 +1,4 @@
-## Caching
+## Enable interceptors with Autofac
 For now, you will need [![Autofac](https://img.shields.io/badge/Autofac-3.5.2-yellow.svg)](https://www.nuget.org/packages/Autofac/3.5.2) and [![Castle.Core](https://img.shields.io/badge/Castle.Core-3.3.3-yellow.svg)](https://www.nuget.org/packages/Castle.Core/3.3.3). After add these 2 nuget packages, simply call EnableInterceptors() on type registration you want to intercept:
 
 ```C#
