@@ -13,7 +13,7 @@ public void Configuration(IAppBuilder app)
     WebApiConfig.Register(config);
 
     app.UseWebApi(config)
-        .UseFlatwhiteCache<Startup>(config)
+        .UseFlatwhiteCache(config)
         .UseAutofacMiddleware(container) // Up to you
         ;
 }
@@ -31,7 +31,7 @@ public void Configuration(IAppBuilder app)
 	WebApiConfig.Register(config);
 
 	app.UseWebApi(config)
-	   .UseFlatwhiteCache<Startup>(config)
+	   .UseFlatwhiteCache(config)
 	   .UseAutofacMiddleware(container)
 	   ;
 
