@@ -134,6 +134,31 @@ public virtual HttpResponseMessage ResetCache()
 }
 ```
 
+###Check cache item status:
+
+If you call method **UseFlatwhiteCache()** with **enableStatusController** = true, Flatwhite will register the status controller which can be access at /_flatwhite/store/{storeId} (default store id is 0 which is InMemoryCacheStore). Go there and you can see json information about cache items:
+
+```javascript
+[
+  {
+    "_type": "WebApiCacheItem",
+    "key": "fw-0-FF409F4E9F0E9FC9157F57E0F63285D1",
+    "size": 159,
+    "createdTime": "2015-12-09T11:50:33.0689161Z",
+    "maxAge": 3,
+    "staleWhileRevalidate": 5,
+    "storeId": 0,
+    "age": 3,
+    "isStale": false,
+    "checksum": "BD409EB20874647CD99A0040D84C55EC",
+    "responseMediaType": "text/html",
+    "responseCharSet": "utf-8",
+    "staleIfError": 0,
+    "autoRefresh": false
+  }
+]
+```
+
 Like the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. 
 It will create instance of WebApi controller and invoke the ActionMethod with cached arguments.
 Unfortunately, It will not work if your action method needs something like ModelState, User or RouteData, Request object with Header, Properties is supported though. But you can override the MethodInfo, Arguments or method **Phoenix.GetTargetInstance** (Sorry, I can't resist name it Phoenix ;) ), **Phoenix.GetCacheItem** or completely change the way the Phoenix reborn by overriding method "Phoenix.Reborn(state)" Ideally, keep Controller thin and use proper Model binding instead of dodgy access the Request object.
