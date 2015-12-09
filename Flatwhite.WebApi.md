@@ -136,7 +136,7 @@ public virtual HttpResponseMessage ResetCache()
 
 ###Check cache item status:
 
-If you call method **UseFlatwhiteCache()** with **enableStatusController** = true, Flatwhite will register the status controller which can be access at /_flatwhite/store/{storeId} (default store id is 0 which is InMemoryCacheStore). Go there and you can see json information about cache items:
+If you call method **UseFlatwhiteCache()** with **enableStatusController** = true, Flatwhite will register the status controller which can be accessed at /_flatwhite/store/{storeId} (default store id is 0 which is MemoryCache). Go there and you can see json objects of cache items:
 
 ```javascript
 [
