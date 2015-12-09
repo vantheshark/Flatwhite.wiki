@@ -1,5 +1,14 @@
 Flatwhite.WebApi is an output cache library for WebApi with VaryByParam (on action method) and VaryByHeader support, facilitate usages of cache control and HTTP Cache-Control Extensions for Stale Content
 
+###WebApi2:
+
+In your Global.asax.cs class:
+
+```C#
+GlobalConfiguration.Configure(WebApiConfig.Register);
+GlobalConfiguration.Configure(x => x.UseFlatwhiteCache());
+```
+
 ###Owin Usages:
 
 In your Startup.cs class:
@@ -7,15 +16,11 @@ In your Startup.cs class:
 ```C#
 public void Configuration(IAppBuilder app)
 {
-    var config = new HttpConfiguration();
-    var container = BuildAutofacContainer(config);
-            
+    var config = new HttpConfiguration();            
     WebApiConfig.Register(config);
 
     app.UseWebApi(config)
-        .UseFlatwhiteCache(config)
-        .UseAutofacMiddleware(container) // Up to you
-        ;
+       .UseFlatwhiteCache(config);
 }
 ```
 ###Owin with Autofac:
@@ -31,10 +36,7 @@ public void Configuration(IAppBuilder app)
 	WebApiConfig.Register(config);
 
 	app.UseWebApi(config)
-	   .UseFlatwhiteCache(config)
-	   .UseAutofacMiddleware(container)
-	   ;
-
+	   .UseFlatwhiteCache(config);
 }
 
 private IContainer BuildAutofacContainer(HttpConfiguration config)
@@ -52,8 +54,6 @@ private IContainer BuildAutofacContainer(HttpConfiguration config)
     builder.RegisterType<EtagHeaderHandler>().As<ICachControlHeaderHandler>().SingleInstance();
             
             
-
-
 
     builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
     // OPTIONAL: Register the Autofac filter provider.
