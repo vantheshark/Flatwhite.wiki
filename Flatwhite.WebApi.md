@@ -6,7 +6,11 @@ In your Global.asax.cs class:
 
 ```C#
 GlobalConfiguration.Configure(WebApiConfig.Register);
-GlobalConfiguration.Configure(x => x.UseFlatwhiteCache());
+GlobalConfiguration.Configure(x => x.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
+{
+    EnableStatusController = true
+    LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+}));
 ```
 
 ###Owin Usages:
@@ -16,11 +20,14 @@ In your Startup.cs class:
 ```C#
 public void Configuration(IAppBuilder app)
 {
-    var config = new HttpConfiguration();            
-    WebApiConfig.Register(config);
-
-    app.UseWebApi(config)
-       .UseFlatwhiteCache(config);
+	var config = new HttpConfiguration();            
+	WebApiConfig.Register(config);
+	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
+	{
+		EnableStatusController = true,
+		LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+	});
+	app.UseWebApi(config);
 }
 ```
 ###Owin with Autofac:
@@ -34,9 +41,12 @@ public void Configuration(IAppBuilder app)
 	var container = BuildAutofacContainer(config);
 	
 	WebApiConfig.Register(config);
-
-	app.UseWebApi(config)
-	   .UseFlatwhiteCache(config);
+	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
+	{
+		EnableStatusController = true,
+		LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+	});
+	app.UseWebApi(config);
 }
 
 private IContainer BuildAutofacContainer(HttpConfiguration config)
@@ -138,23 +148,74 @@ public virtual HttpResponseMessage ResetCache()
 
 If you call method **UseFlatwhiteCache()** with **enableStatusController** = true, Flatwhite will register the status controller which can be accessed at /_flatwhite/store/{storeId} (default store id is 0 which is MemoryCache). Go there and you can see json objects of cache items:
 
+- Go to _/_flatwhite/store{storeId}_ to see all cache item in current cache store. Below is sample payload:
 ```javascript
 [
   {
     "_type": "WebApiCacheItem",
-    "key": "fw-0-FF409F4E9F0E9FC9157F57E0F63285D1",
-    "size": 159,
-    "createdTime": "2015-12-09T11:50:33.0689161Z",
-    "maxAge": 3,
+    "key": "fw-0-D274D4F7CF6AFC6D81283435F1977E85",
+    "size": 296,
+    "createdTime": "2015-12-11T09:46:18.3391372Z",
+    "maxAge": 2,
     "staleWhileRevalidate": 5,
     "storeId": 0,
-    "age": 3,
+    "age": 1,
     "isStale": false,
-    "checksum": "BD409EB20874647CD99A0040D84C55EC",
+    "checksum": "8445C4B330D87783166BF19B078A0813",
     "responseMediaType": "text/html",
     "responseCharSet": "utf-8",
     "staleIfError": 0,
-    "autoRefresh": false
+    "autoRefresh": true,
+    "phoenixStatus": "inactive for 0.6 seconds"
+  },
+  {
+    "_type": "CacheItem",
+    "key": "Flatwhite::Flatwhite.WebApi2.Controllers.ICoffeeService.OrderCoffeeAsync()",
+    "size": 146791,
+    "createdTime": "2015-12-11T09:46:15.0149471Z",
+    "maxAge": 2,
+    "staleWhileRevalidate": 5,
+    "storeId": 0,
+    "age": 4,
+    "isStale": true,
+    "autoRefresh": false,
+    "phoenixStatus": "raising"
+  }
+]
+```
+
+- Go to _/_flatwhite/phoenix_ to see all phoenix objects in memory Below is sample payload:
+```javascript
+[
+  {
+    "_type": "Phoenix",
+    "key": "Flatwhite::Flatwhite.WebApi2.Controllers.ICoffeeService.OrderCoffeeAsync()",
+    "size": 359171,
+    "createdTime": "2015-12-11T09:45:46.7323294Z",
+    "maxAge": 2,
+    "staleWhileRevalidate": 5,
+    "storeId": 0,
+    "age": 4,
+    "isStale": true,
+    "autoRefresh": false,
+    "phoenixStatus": "raising"
+  },
+  {
+    "_type": "WebApiPhoenix",
+    "key": "fw-0-D274D4F7CF6AFC6D81283435F1977E85",
+    "size": 296,
+    "createdTime": "2015-12-11T09:45:50.3125342Z",
+    "maxAge": 2,
+    "staleWhileRevalidate": 5,
+    "storeId": 0,
+    "age": 1,
+    "isStale": false,
+    "checksum": "8445C4B330D87783166BF19B078A0813",
+    "responseMediaType": "text/html",
+    "responseCharSet": "utf-8",
+    "staleIfError": 0,
+    "autoRefresh": true,
+    "phoenixStatus": "inactive for 0.6 seconds"
   }
 ]
 ```
