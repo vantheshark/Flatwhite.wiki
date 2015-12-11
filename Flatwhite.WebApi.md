@@ -159,6 +159,13 @@ If you call method **UseFlatwhiteCache()** with **enableStatusController** = tru
 ]
 ```
 
-Like the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. 
-It will create instance of WebApi controller and invoke the ActionMethod with cached arguments.
-Unfortunately, It will not work if your action method needs something like ModelState, User or RouteData, Request object with Header, Properties is supported though. But you can override the MethodInfo, Arguments or method **Phoenix.GetTargetInstance** (Sorry, I can't resist name it Phoenix ;) ), **Phoenix.GetCacheItem** or completely change the way the Phoenix reborn by overriding method "Phoenix.Reborn(state)" Ideally, keep Controller thin and use proper Model binding instead of dodgy access the Request object.
+Like the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. The first request come to the server when the cache item started to be stale will kick off the refresh process by sending a background request to the loopback address. 
+
+So with a OutputCache setting like below:
+
+- max-age: 2 seconds
+- staleWhileRevalidate: 5 seconds 
+
+Given that it normally takes 1 to 2 seconds to refresh a heavy cache, most of requests (except the special request sent by the server itself to refresh the stale item) sent to server will be served cached data.
+
+Please check out a [screen cast here](http://screencast.com/t/dXb9fncx) for more details, you would see that "age" is always below 2 as the cache item is refreshed fast enough within a few seconds.
