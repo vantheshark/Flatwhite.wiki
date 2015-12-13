@@ -9,7 +9,7 @@ GlobalConfiguration.Configure(WebApiConfig.Register);
 GlobalConfiguration.Configure(x => x.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 {
     EnableStatusController = true
-    LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+    LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 }));
 ```
 
@@ -25,7 +25,7 @@ public void Configuration(IAppBuilder app)
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
-		LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+		LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 	});
 	app.UseWebApi(config);
 }
@@ -44,7 +44,7 @@ public void Configuration(IAppBuilder app)
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
-		LoopbackAddress = null // Set it to web server loopback address if server is behind firewall
+		LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 	});
 	app.UseWebApi(config);
 }
@@ -220,7 +220,7 @@ If you call method **UseFlatwhiteCache()** with **enableStatusController** = tru
 ]
 ```
 
-Like the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. The first request come to the server when the cache item started to be stale will kick off the refresh process by sending a background request to the loopback address. 
+Similar to the Core Flatwhite package, Flatwhite.WebApi can automatically refresh the cache item if you have **staleWhileRevalidate** greater than 0. The first request come to the server when the cache item started to be stale will kick off the refresh process by sending a background request to the loopback address. 
 
 So with a OutputCache setting like below:
 
@@ -229,4 +229,4 @@ So with a OutputCache setting like below:
 
 Given that it normally takes 1 to 2 seconds to refresh a heavy cache, most of requests (except the special request sent by the server itself to refresh the stale item) sent to server will be served cached data.
 
-Please check out a [screen cast here](http://screencast.com/t/dXb9fncx) for more details, you would see that "age" is always below 2 as the cache item is refreshed fast enough within a few seconds.
+Please check out a [screen cast here](http://screencast.com/t/dXb9fncx) for more details, you would see that "age" is always below 2 seconds as the cache item is refreshed fast enough within a few seconds.
