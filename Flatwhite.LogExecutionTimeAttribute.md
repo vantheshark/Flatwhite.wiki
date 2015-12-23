@@ -8,7 +8,7 @@ public interface IUserService
 }
 ```
 
-If the method **GetById** above all another method which is also decorated with this attribute, the calling stack-trace will be printed together like
+If the method **GetById** above calls other methods which are also decorated with this attribute, the calling stack-trace will be printed all together like below:
 
 ```
 Namespace.IUserService.GetById: 70ms
