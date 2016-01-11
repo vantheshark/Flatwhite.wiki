@@ -88,7 +88,7 @@ The server will response HttpStatusCode 304 by the eTag sent by browser immediat
     MaxAge = 10,
     StaleWhileRevalidate = 5,
     VaryByParam = "packageId",
-    RevalidationKey = "VaryByParamMethod",
+    RevalidateKeyFormat = "Package_{packageId}",
     IgnoreRevalidationRequest = true)]
 public async Task<HttpResponseMessage> VaryByParamAsync(string packageId)
 {
@@ -106,7 +106,7 @@ public async Task<HttpResponseMessage> VaryByParamAsync(string packageId)
     MaxAge = 10, 
     StaleWhileRevalidate = 5, 
     VaryByParam = "packageId", 
-    RevalidationKey = "VaryByParamMethod",
+    RevalidateKeyFormat = "Package_{packageId}",
     IgnoreRevalidationRequest = true)]
 public HttpResponseMessage VaryByParam(string packageId)
 {
@@ -137,8 +137,8 @@ public virtual async Task<HttpResponseMessage> VaryByHeader()
 
 [HttpGet]
 [Route("api/reset")]
-[Revalidate("VaryByParamMethod")]
-public virtual HttpResponseMessage ResetCache()
+[Revalidate("Package_{packageId}")]
+public virtual HttpResponseMessage ResetCache(string packageId)
 {
     return new HttpResponseMessage(HttpStatusCode.OK);
 }
