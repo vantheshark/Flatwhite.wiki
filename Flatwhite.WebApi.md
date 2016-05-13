@@ -124,7 +124,7 @@ public HttpResponseMessage VaryByParam(string packageId)
     MaxAge = 10, 
     StaleWhileRevalidate = 5, 
     VaryByHeader = "UserAgent")]
-public virtual async Task<HttpResponseMessage> VaryByHeader()
+public async Task<HttpResponseMessage> VaryByHeader()
 {
     var sw = Stopwatch.StartNew();
     var content = await new WebClient().DownloadStringTaskAsync(new Uri($"https://www.nuget.org/packages/Flatwhite"));
@@ -138,7 +138,7 @@ public virtual async Task<HttpResponseMessage> VaryByHeader()
 [HttpGet]
 [Route("api/reset")]
 [Revalidate("Package_{packageId}")]
-public virtual HttpResponseMessage ResetCache(string packageId)
+public HttpResponseMessage ResetCache(string packageId)
 {
     return new HttpResponseMessage(HttpStatusCode.OK);
 }
