@@ -1,6 +1,6 @@
 Flatwhite.WebApi is an output cache library for WebApi with VaryByParam (on action method) and VaryByHeader support, facilitate usages of cache control and HTTP Cache-Control Extensions for Stale Content
 
-###WebApi2:
+### WebApi2:
 
 In your Global.asax.cs class:
 
@@ -13,7 +13,7 @@ GlobalConfiguration.Configure(x => x.UseFlatwhiteCache(new FlatwhiteWebApiConfig
 }));
 ```
 
-###Owin Usages:
+### Owin Usages:
 
 In your Startup.cs class:
 
@@ -30,8 +30,8 @@ public void Configuration(IAppBuilder app)
 	app.UseWebApi(config);
 }
 ```
-###Owin with Autofac:
-
+### Owin with Autofac:
+You will need package Flatwhite.Autofac to use this obviously. Basically you will need it when you want to inject your own implementation of below interfaces.
 In your Startup.cs class:
 
 ```C#
@@ -77,9 +77,11 @@ private IContainer BuildAutofacContainer(HttpConfiguration config)
 }
 ```
 
-###Decorate your action method with OutputCache attribute:
+### Decorate your action method with OutputCache attribute:
 
 The server will response HttpStatusCode 304 by the eTag sent by browser immediately when it sees the cache is available without creating controllers, descriptors, etc which could slow down the performance.
+
+**NOTE:** The OutputCache decorated here is from Flatwhite.WebApi as there is the same attribute from Flatwhite package
 
 ```C#
 [HttpGet]
@@ -144,7 +146,7 @@ public HttpResponseMessage ResetCache(string packageId)
 }
 ```
 
-###Check cache item status:
+### Check cache item status:
 
 If you call method **UseFlatwhiteCache()** with **enableStatusController** = true, Flatwhite will register the status controller which can be accessed at /_flatwhite/store/{storeId} (default store id is 0 which is MemoryCache). Go there and you can see json objects of cache items:
 
