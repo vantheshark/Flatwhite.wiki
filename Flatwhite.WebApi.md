@@ -176,7 +176,9 @@ If you call method **UseFlatwhiteCache()** with **enableStatusController** = tru
 ]
 ```
 
-- Go to _/_flatwhite/phoenixes_ to see all phoenix objects in memory Below is sample payload:
+- Go to _/_flatwhite/phoenixes_ to see all phoenix objects in memory 
+- In distributed environment, there is certainly cases where phoenix object is created from a server but not available in others. So hitting this enpdpoint from load balancer may show different results. The phoenix object may be created on other servers when cache is stale.
+- Below is sample payload:
 ```javascript
 [
   {
