@@ -6,6 +6,8 @@ In your Global.asax.cs class:
 
 ```C#
 GlobalConfiguration.Configure(WebApiConfig.Register);
+//Optional custom cache store
+Global.CacheStoreProvider.RegisterAsyncStore(new MyAsyncCacheStore());
 GlobalConfiguration.Configure(x => x.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 {
     EnableStatusController = true,
@@ -23,6 +25,8 @@ public void Configuration(IAppBuilder app)
 {
 	var config = new HttpConfiguration();            
 	WebApiConfig.Register(config);
+	//Optional custom cache store
+	Global.CacheStoreProvider.RegisterAsyncStore(new MyAsyncCacheStore());
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
@@ -43,6 +47,8 @@ public void Configuration(IAppBuilder app)
 	var container = BuildAutofacContainer(config);
 	
 	WebApiConfig.Register(config);
+	//Optional custom cache store
+	Global.CacheStoreProvider.RegisterAsyncStore(container.Resolve<IAsyncCacheStore>());
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
@@ -60,6 +66,7 @@ private IContainer BuildAutofacContainer(HttpConfiguration config)
     builder.RegisterWebApiFilterProvider(config);            
 
     // Register your custom Flatwhite stuff below
+    builder.RegisterType<MyCustomAsyncCacheStore>().As<IAsyncCacheStore>().SingleInstance();
 
     var container = builder.Build();
     config.DependencyResolver = new AutofacWebApiDependencyResolver(container);
