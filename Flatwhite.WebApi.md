@@ -25,6 +25,7 @@ public void Configuration(IAppBuilder app)
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
+		IgnoreVaryCustomKeys = false, // set to true could improve performance if you dont use vary by headers and vary by custom
 		LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 	});
 	app.UseWebApi(config);
@@ -53,23 +54,10 @@ private IContainer BuildAutofacContainer(HttpConfiguration config)
 {
     var builder = new ContainerBuilder().EnableFlatwhite();
 
-    // This will also be set to Global.CacheStrategyProvider in UseFlatwhiteCache method
-    builder.RegisterType<WebApiCacheStrategyProvider>().As<ICacheStrategyProvider>().SingleInstance();
-
-    // This is required by EtagHeaderHandler and OutputCacheAttribute when it builds the response
-    builder.RegisterType<CacheResponseBuilder>().As<ICacheResponseBuilder>().SingleInstance();
-
-    // This is required by CachControlHeaderHandlerProvider
-    // NOTE: Register more instances of ICachControlHeaderHandler here
-    builder.RegisterType<EtagHeaderHandler>().As<ICachControlHeaderHandler>().SingleInstance();
-            
-            
-
     builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
-    // OPTIONAL: Register the Autofac filter provider.
-    builder.RegisterWebApiFilterProvider(config);
+    builder.RegisterWebApiFilterProvider(config);            
 
-            
+    // Register your custom Flatwhite stuff below
 
     var container = builder.Build();
     config.DependencyResolver = new AutofacWebApiDependencyResolver(container);
