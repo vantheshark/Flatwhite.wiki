@@ -176,7 +176,7 @@ If you call method **UseFlatwhiteCache()** with **enableStatusController** = tru
 ]
 ```
 
-- Go to _/_flatwhite/phoenix_ to see all phoenix objects in memory Below is sample payload:
+- Go to _/_flatwhite/phoenixes_ to see all phoenix objects in memory Below is sample payload:
 ```javascript
 [
   {
