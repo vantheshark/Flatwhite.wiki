@@ -8,7 +8,8 @@ In your Global.asax.cs class:
 GlobalConfiguration.Configure(WebApiConfig.Register);
 GlobalConfiguration.Configure(x => x.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 {
-    EnableStatusController = true
+    EnableStatusController = true,
+    IgnoreVaryCustomKeys = false, // set to true could improve performance if you don't use vary by headers and vary by custom
     LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 }));
 ```
@@ -25,7 +26,7 @@ public void Configuration(IAppBuilder app)
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
-		IgnoreVaryCustomKeys = false, // set to true could improve performance if you dont use vary by headers and vary by custom
+		IgnoreVaryCustomKeys = false, // set to true could improve performance if you don't use vary by headers and vary by custom
 		LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 	});
 	app.UseWebApi(config);
@@ -45,6 +46,7 @@ public void Configuration(IAppBuilder app)
 	config.UseFlatwhiteCache(new FlatwhiteWebApiConfiguration
 	{
 		EnableStatusController = true,
+		IgnoreVaryCustomKeys = false, // set to true could improve performance if you don't use vary by headers and vary by custom
 		LoopbackAddress = null // Set it to web server loopback address if server is behind load balancer
 	});
 	app.UseWebApi(config);
